@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WebEarn Pro App</title>
+    <style>
+        /* বেসিক রিসেট ও ফন্ট */
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #e9ecef; 
+        }
+
+        /* অ্যাপ কন্টেইনার (মোবাইল ভিউয়ের জন্য) */
+        .app-container { 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            max-width: 480px; 
+            margin: 0 auto; 
+            background: #ffffff; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.1); 
+            overflow: hidden;
+        }
+
+        /* সুন্দর হেডার */
+        .header { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            padding: 18px 20px; 
+            text-align: center; 
+            font-size: 22px; 
+            font-weight: bold; 
+            border-bottom-left-radius: 20px; 
+            border-bottom-right-radius: 20px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+            z-index: 10;
+        }
+
+        /* মেইন ওয়েবসাইট দেখানোর জায়গা */
+        .content { 
+            flex-grow: 1; 
+            width: 100%; 
+            border: none; 
+            background: #f8f9fa;
+        }
+
+        /* বটম নেভিগেশন বার */
+        .bottom-nav { 
+            display: flex; 
+            justify-content: space-around; 
+            background: #ffffff; 
+            padding: 12px 0; 
+            border-top: 1px solid #f1f1f1; 
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        .nav-item { 
+            text-align: center; 
+            color: #888; 
+            text-decoration: none; 
+            font-size: 13px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            transition: color 0.3s;
+        }
+
+        .nav-item svg { 
+            width: 24px; 
+            height: 24px; 
+            margin-bottom: 5px; 
+            fill: currentColor;
+        }
+
+        .nav-item:hover, .nav-item.active { 
+            color: #764ba2; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">WebEarn Pro</div>
+
+        <iframe class="content" id="appFrame" src="https://webearn.pro/dashboard" allowfullscreen></iframe>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item active" onclick="loadPage('https://webearn.pro/dashboard', this)">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item" onclick="loadPage('https://webearn.pro/', this)">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                Website
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function loadPage(url, element) {
+            // Iframe এর সোর্স পরিবর্তন করা
+            document.getElementById('appFrame').src = url;
+            
+            // অ্যাক্টিভ মেনু স্টাইল পরিবর্তন করা
+            let items = document.querySelectorAll('.nav-item');
+            items.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
